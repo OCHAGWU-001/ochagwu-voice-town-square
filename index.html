@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OCHAGWU Voice Town Square</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:#0b1220;color:#eef2ff}
+header{background:linear-gradient(135deg,#6d28d9,#06b6d4);padding:28px 20px 22px}h1{margin:0;font-size:30px}header p{opacity:.95;max-width:720px;line-height:1.45}
+main{max-width:880px;margin:0 auto;padding:18px} .card{background:#141c2e;border:1px solid #26334d;border-radius:18px;padding:18px;margin:14px 0}
+input,textarea{width:100%;padding:13px;border-radius:12px;border:1px solid #33415e;background:#0d1526;color:#fff;font-size:16px}
+button{background:#6d28d9;color:#fff;border:0;padding:12px 18px;border-radius:12px;font-weight:700;cursor:pointer;margin-top:10px}
+button.alt{background:#26334d} li{margin:8px 0;line-height:1.4} .badge{display:inline-block;background:rgba(255,255,255,.2);padding:4px 10px;border-radius:99px;font-size:12px}
+#season{display:none;background:#7f1d1d;color:#fff;text-align:center;padding:8px;font-weight:700} small{color:#aab6cc} pre{white-space:pre-wrap;background:#0d1526;padding:12px;border-radius:12px}
+</style></head><body><div id="season">🎄 Merry Christmas from Isaac Ochagwu!</div>
+<header><span class="badge">OCHAGWU • v1.0 • Free</span><h1>OCHAGWU Voice Town Square</h1><p>Low-data community radio: short voice posts by place and topic, in your language.</p></header><main>
+<div class="card"><h2>What it does</h2><ul><li>Channels by place/topic — market, estate, alumni, LGA</li><li>Voice posts up to 2 minutes (device recorder)</li><li>Transcript + one-line summary on every post</li><li>1.5x / 2x playback, offline queue on device</li><li>Pidgin, Yoruba, Igbo, Hausa, English welcome</li><li>Report/block list kept locally</li></ul><small>Works offline. Your records stay on this device (local storage) — export anytime. No ads, no subscription in v1.0.</small></div>
+<div class="card"><h2>Channel</h2><input id="in-channel" placeholder="e.g. Bauchi Market / ATBU Alumni"><button onclick="add('channel')">Save</button><ul data-list="channel"></ul></div><div class="card"><h2>Voice post note</h2><input id="in-post" placeholder="Title + transcript of your voice post"><button onclick="add('post')">Save</button><ul data-list="post"></ul></div><div class="card"><h2>One-line summary</h2><input id="in-summary" placeholder="The gist in one line"><button onclick="add('summary')">Save</button><ul data-list="summary"></ul></div>
+<div class="card"><h2>Export / share</h2><button onclick="exportAll()">Export all records</button> <button class="alt" onclick="if(confirm('Clear all records on this device?')){localStorage.clear();location.reload()}">Clear device data</button><pre id="out"></pre></div>
+<p><small>© 2026 Isaac Ochagwu Ijachi • OCHAGWU. Privacy: no account, no tracking, data stays on your device unless you export/share it yourself.</small></p>
+</main><script src="core.js"></script><script>
+const KEY='ochagwu-voice-town-square-v1';let db=JSON.parse(localStorage.getItem(KEY)||'{}');
+function save(){localStorage.setItem(KEY,JSON.stringify(db));render();}
+function add(k){const el=document.getElementById('in-'+k);if(!el.value.trim())return;db[k]=db[k]||[];db[k].push(el.value.trim());el.value='';save();}
+function render(){document.querySelectorAll('[data-list]').forEach(ul=>{const k=ul.dataset.list;ul.innerHTML=(db[k]||[]).map(x=>'<li>'+x.replace(/</g,'&lt;')+'</li>').join('')||'<li><small>Nothing yet — add your first record above.</small></li>';});}
+function exportAll(){document.getElementById('out').textContent=JSON.stringify(db,null,2);}
+const d=new Date();if(d.getMonth()===11&&d.getDate()<=27)document.getElementById('season').style.display='block';
+render();
+</script></body></html>

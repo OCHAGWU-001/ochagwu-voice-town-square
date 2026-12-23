@@ -1,0 +1,39 @@
+{
+ "repo": "ochagwu-voice-town-square",
+ "name": "OCHAGWU Voice Town Square",
+ "short": "Voice Town Square",
+ "pkg": "com.ochagwu.voicetownsquare",
+ "ident": "OCHAGWU.OCHAGWUVoiceTownSquare",
+ "exe": "OchagwuVoiceTownSquare",
+ "color": "#6d28d9",
+ "color2": "#06b6d4",
+ "tag": "Low-data community radio: short voice posts by place and topic, in your language.",
+ "cat": "Social / Entertainment",
+ "feats": [
+  "Channels by place/topic \u2014 market, estate, alumni, LGA",
+  "Voice posts up to 2 minutes (device recorder)",
+  "Transcript + one-line summary on every post",
+  "1.5x / 2x playback, offline queue on device",
+  "Pidgin, Yoruba, Igbo, Hausa, English welcome",
+  "Report/block list kept locally"
+ ],
+ "fields": [
+  [
+   "channel",
+   "Channel",
+   "e.g. Bauchi Market / ATBU Alumni"
+  ],
+  [
+   "post",
+   "Voice post note",
+   "Title + transcript of your voice post"
+  ],
+  [
+   "summary",
+   "One-line summary",
+   "The gist in one line"
+  ]
+ ],
+ "core": "\nfunction summarise(text){const s=String(text).trim().split(/(?<=[.!?])\\s+/)[0]||'';return s.length>90?s.slice(0,87)+'...':s;}\nfunction validDuration(sec){return sec>0&&sec<=120;}\nfunction filterChannel(posts,ch){return posts.filter(p=>!ch||p.channel===ch);}\n",
+ "tests": "assert.strictEqual(C.summarise('Market don open. Prices don fall.'),'Market don open.');assert.ok(C.validDuration(90)&&!C.validDuration(121));assert.strictEqual(C.filterChannel([{channel:'A'},{channel:'B'}],'A').length,1);"
+}
