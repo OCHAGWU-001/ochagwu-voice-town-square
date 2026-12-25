@@ -20,4 +20,8 @@ eq(C.validDuration(Infinity),false);
 eq(C.filterChannel([{channel:'A'},{channel:'B'}],'').length,2); // empty channel = all
 eq(C.filterChannel(null,'A').length,0); // non-array safe
 eq(C.filterChannel([{channel:'A'},null],'A').length,1); // null entries skipped
+// Edge cases added 2026-12-25
+eq(C.filterChannel([{channel:'Bauchi Market'},{channel:'ATBU'}],' bauchi market ').length,1); // case/space-insensitive channel
+eq(C.filterChannel([{channel:'A'},{}],'A').length,1); // post without channel does not crash/match
+eq(C.summarise('Market  don\nopen.  Prices fall.'),'Market don open.'); // whitespace collapsed
 console.log('ALL TESTS PASS ('+n+' assertions)');
