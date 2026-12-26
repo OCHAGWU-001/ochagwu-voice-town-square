@@ -24,4 +24,9 @@ eq(C.filterChannel([{channel:'A'},null],'A').length,1); // null entries skipped
 eq(C.filterChannel([{channel:'Bauchi Market'},{channel:'ATBU'}],' bauchi market ').length,1); // case/space-insensitive channel
 eq(C.filterChannel([{channel:'A'},{}],'A').length,1); // post without channel does not crash/match
 eq(C.summarise('Market  don\nopen.  Prices fall.'),'Market don open.'); // whitespace collapsed
+// Edge cases added 2026-12-26: title/initial full stops are not sentence ends.
+eq(C.summarise('Dr. Bello don arrive. Market don open.'),'Dr. Bello don arrive.');
+eq(C.summarise('A. Bello talk say road clear. Drive safe.'),'A. Bello talk say road clear.');
+eq(C.summarise('Dr.'),'Dr.'); // lone title does not pull in "undefined"
+eq(C.summarise('Road clear. Dr. Bello dey come.'),'Road clear.'); // real sentence end still wins
 console.log('ALL TESTS PASS ('+n+' assertions)');

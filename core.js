@@ -1,6 +1,9 @@
 // Voice Town Square core logic (shared by web/Android/Windows shells via index.html).
 function summarise(text){
-  const s=String(text==null?'':text).replace(/\s+/g,' ').trim().split(/(?<=[.!?])\s+/)[0]||'';
+  const parts=String(text==null?'':text).replace(/\s+/g,' ').trim().split(/(?<=[.!?])\s+/);
+  // A title/initial/abbreviation full stop is not a sentence end ("Dr. Bello…").
+  let s=parts[0]||'';
+  for(let i=1;i<parts.length&&((/(^|\s)(dr|mr|mrs|ms|prof|st|e\.g|i\.e)\.$/i.test(s))||/^[A-Z]\.$/.test(s));i++)s+=' '+parts[i];
   if(s.length<=90)return s;
   // Truncate on a word boundary so the summary never ends mid-word.
   const cut=s.slice(0,87);
