@@ -29,4 +29,8 @@ eq(C.summarise('Dr. Bello don arrive. Market don open.'),'Dr. Bello don arrive.'
 eq(C.summarise('A. Bello talk say road clear. Drive safe.'),'A. Bello talk say road clear.');
 eq(C.summarise('Dr.'),'Dr.'); // lone title does not pull in "undefined"
 eq(C.summarise('Road clear. Dr. Bello dey come.'),'Road clear.'); // real sentence end still wins
+// Edge cases added 2027-01-01: very long input is capped, not frozen on.
+eq(C.summarise('Market don open. '+'x'.repeat(50000)),'Market don open.');
+ok(C.summarise('word '.repeat(20000)).length<=90);
+eq(C.summarise(' '.repeat(20000)+'Road clear. Drive safe.'),'Road clear.');
 console.log('ALL TESTS PASS ('+n+' assertions)');
