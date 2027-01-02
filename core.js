@@ -6,7 +6,7 @@ function summarise(text){
   const parts=capped.replace(/\s+/g,' ').trim().split(/(?<=[.!?])\s+/);
   // A title/initial/abbreviation full stop is not a sentence end ("Dr. Bello…").
   let s=parts[0]||'';
-  for(let i=1;i<parts.length&&((/(^|\s)(dr|mr|mrs|ms|prof|st|e\.g|i\.e)\.$/i.test(s))||/^[A-Z]\.$/.test(s));i++)s+=' '+parts[i];
+  for(let i=1;i<parts.length&&((/(^|\s)(dr|mr|mrs|ms|prof|st|e\.g|i\.e)\.$/i.test(s))||/^[A-Z]\.$/.test(s)||/\.\.\.$/.test(s));i++)s+=' '+parts[i]; // ellipsis trails off, it does not end the sentence
   if(s.length<=90)return s;
   // Truncate on a word boundary so the summary never ends mid-word.
   const cut=s.slice(0,87);
